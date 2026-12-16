@@ -2,7 +2,7 @@
 
 This isolated proof of concept loads an SPZ only after a user chooses a file. It uses UnitySplats 2.2.0 (tag `v2.2.0`, commit `45fbc1363646e3061a84cc2ae3de13d757e4f70f`) with Spark packing and Unity.WebP 0.3.22. SPZ is decoded directly; no PLY conversion or asset import is used.
 
-On Android, tap **Choose SPZ from storage** to open the system document picker, then select a `.spz` file. The app copies the selected document into its cache while decoding, so it does not need broad storage permission. In the Editor, the same button opens a file selection dialog. The screen-sized controls can be hidden to make room for viewing; drag below the panel to orbit and pinch to zoom.
+On Android or iOS, tap **Choose SPZ from storage** to open the system document picker, then select a `.spz` file. The app copies the selected document into its cache while decoding, so it does not need broad storage permission. In the Editor, the same button opens a file selection dialog. The screen-sized controls can be hidden to make room for viewing; drag below the panel to orbit and pinch to zoom.
 
 `sample.spz` is a 1,997,316-byte CC0 cat test model from [SharedTestModels](https://github.com/raymondyfei/SharedTestModels), included with its CC0 license in this folder. It stays a project-side sample and is not referenced by the viewer scene or packaged into the APK.
 

@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Diagnostics;
 using System.IO;
+using System.Runtime.InteropServices;
 using Gsplat;
 using UnityEngine;
 #if UNITY_EDITOR
@@ -13,6 +14,10 @@ namespace SPZRuntimeViewer
     /// <summary>Loads one SPZ on demand from persistentDataPath and owns its runtime resources.</summary>
     public sealed class SPZRuntimeLoader : MonoBehaviour
     {
+#if UNITY_IOS && !UNITY_EDITOR
+        [DllImport("__Internal")]
+        static extern void SPZOpenDocumentPicker(string unityObjectName);
+#endif
         [SerializeField] string fileName = "sample.spz";
         [SerializeField] Camera viewerCamera;
         [SerializeField] SPZCameraController cameraController;
@@ -135,8 +140,22 @@ namespace SPZRuntimeViewer
                 error = "Could not open Android file picker: " + exception.Message;
                 status = "Choose a file to try again.";
             }
+#elif UNITY_IOS && !UNITY_EDITOR
+            error = null;
+            pickerOpen = true;
+            status = "Choose a .spz file from iOS Files...";
+            try
+            {
+                SPZOpenDocumentPicker(gameObject.name);
+            }
+            catch (Exception exception)
+            {
+                pickerOpen = false;
+                error = "Could not open iOS file picker: " + exception.Message;
+                status = "Choose a file to try again.";
+            }
 #else
-            error = "The system file picker is available in the Editor and on Android.";
+            error = "The system file picker is available in the Editor, Android, and iOS.";
             status = "Choose a file to try again.";
 #endif
         }
@@ -175,7 +194,11 @@ namespace SPZRuntimeViewer
                 return;
             }
 
+#if UNITY_IOS && !UNITY_EDITOR
+            BeginLoadingPath(result.path, result.displayName, "iOS Files", true);
+#else
             BeginLoadingPath(result.path, result.displayName, "Android storage", true);
+#endif
         }
 
         void BeginLoadingPath(string path, string displayName, string source, bool deleteAfterLoad)
